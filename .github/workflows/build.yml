@@ -1,9 +1,9 @@
-name: Build Virastyar
+name: Build Virastyar Punctuation
 
 on:
   push:
     branches: [ "master", "main" ]
-  workflow_dispatch: # امکان اجرای دستی از تب Actions
+  workflow_dispatch:
 
 jobs:
   build:
@@ -16,24 +16,19 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Build Virastyar Core Libraries
+      - name: Build Punctuation Library
         run: |
-          msbuild VirastyarLibs.sln /p:Configuration=Release /t:Rebuild /m
-
-      - name: Build Virastyar Word Add-in
-        run: |
-          msbuild VirastyarWordAddin\VirastyarWordAddin2010.sln /p:Configuration=Release /t:Rebuild /m
+          msbuild "Punctuation\PunctuationChecker.Lib\Punctuation.Lib.csproj" /p:Configuration=Release /t:Rebuild
 
       - name: Collect Output Files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path build_output
-          Get-ChildItem -Path "VirastyarWordAddin" -Recurse -Include *.dll,*.vsto,*.manifest,*.exe |
-            Where-Object { $_.FullName -match "\\bin\\Release\\" } |
+          Get-ChildItem -Path "Punctuation\PunctuationChecker.Lib\bin\Release" -Filter *.dll |
             Copy-Item -Destination "build_output" -Force
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Virastyar-Release
+          name: Virastyar-Punctuation-DLL
           path: build_output/
