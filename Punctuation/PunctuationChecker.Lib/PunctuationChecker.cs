@@ -1,4 +1,4 @@
-﻿// Author: Kamiar Kanani
+// Author: Kamiar Kanani
 // Created on: 2010-March-08
 // Last Modified: Kamiar Kanani at 2010-March-08
 //
@@ -68,6 +68,13 @@ namespace SCICT.NLP.TextProofing.Punctuation
 
             tr.Close();
 
+            // قانون جدید: تبدیل دو یا چند فاصله متوالی به یک فاصله
+            this.mistakeList.Add(GetMistakeListObject(
+                @" {2,}",
+                "وجود بیش از یک فاصله متوالی",
+                "تبدیل به یک فاصله",
+                new string[] { " ", "", "", "", "" }
+            ));
         }
 
         private static PuncMistake GetMistakeListObject(string p, string p2, string p3, string[] p4)
