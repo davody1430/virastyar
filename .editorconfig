@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = false
+insert_final_newline = true
+
+# فایل‌های C# با UTF-8-BOM برای حفظ کامل کاراکترهای فارسی و نیم‌فاصله در کامپایلر قدیمی/جدید
+[*.cs]
+charset = utf-8-bom
+indent_size = 4
+
+# فایل‌های پروژه و XML
+[*.{csproj,sln,xml,config,vsto,manifest}]
+charset = utf-8-bom
+indent_size = 2
+
+# فایل‌های پیکربندی و مستندات
+[*.{json,yml,yaml,md}]
+charset = utf-8
+end_of_line = lf
+indent_size = 2
+
+# حفظ دقیق فاصله‌ها در فایل‌های تست و الگوهای فارسی
+[Tests/**]
+trim_trailing_whitespace = false
