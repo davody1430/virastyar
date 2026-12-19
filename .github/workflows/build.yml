@@ -1,0 +1,39 @@
+name: Build Virastyar
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  workflow_dispatch: # امکان اجرای دستی از تب Actions
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Virastyar Core Libraries
+        run: |
+          msbuild VirastyarLibs.sln /p:Configuration=Release /t:Rebuild /m
+
+      - name: Build Virastyar Word Add-in
+        run: |
+          msbuild VirastyarWordAddin\VirastyarWordAddin2010.sln /p:Configuration=Release /t:Rebuild /m
+
+      - name: Collect Output Files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build_output
+          Get-ChildItem -Path "VirastyarWordAddin" -Recurse -Include *.dll,*.vsto,*.manifest,*.exe |
+            Where-Object { $_.FullName -match "\\bin\\Release\\" } |
+            Copy-Item -Destination "build_output" -Force
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Virastyar-Release
+          path: build_output/
