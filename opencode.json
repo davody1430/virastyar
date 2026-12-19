@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "ROADMAP.md",
+    "AGENTS.md",
+    "docs/TECHNICAL_GUARDRAILS.md"
+  ],
+  "permission": {
+    "bash": "allow",
+    "edit": "allow",
+    "read": "allow"
+  }
+}
